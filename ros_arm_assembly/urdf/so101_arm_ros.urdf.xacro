@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<robot name="so101_arm" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  
+  <!-- Include the base URDF -->
+  <xacro:include filename="$(find ros_arm_assembly)/urdf/so101.urdf"/>
+  
+  <!-- Add ROS2 Control configuration -->
+  <gazebo>
+    <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+      <robot_namespace>/</robot_namespace>
+      <robot_sim_type>gazebo_ros2_control/GazeboSystem</robot_sim_type>
+      <parameters>$(find ros_arm_assembly)/config/ros2_control.yaml</parameters>
+    </plugin>
+  </gazebo>
+  
+  <!-- Add gazebo material for all links -->
+  <gazebo reference="Base">
+    <material>Gazebo/Grey</material>
+  </gazebo>
+  
+  <gazebo reference="Rotation_Pitch">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+  
+  <gazebo reference="Lower_Arm">
+    <material>Gazebo/Red</material>
+  </gazebo>
+  
+  <gazebo reference="Upper_Arm">
+    <material>Gazebo/Green</material>
+  </gazebo>
+  
+  <gazebo reference="Wrist_Pitch_Roll">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+  
+  <gazebo reference="Fixed_Jaw">
+    <material>Gazebo/Black</material>
+  </gazebo>
+  
+  <gazebo reference="Moving_Jaw">
+    <material>Gazebo/Orange</material>
+  </gazebo>
+
+</robot>

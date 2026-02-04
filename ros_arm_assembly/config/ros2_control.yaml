@@ -1,0 +1,59 @@
+ros_arm_assembly:
+  # This file contains the configuration for the ROS2 control system
+  # It defines the hardware interface and joint controllers for the SO101 arm
+  
+  # Hardware interface configuration
+  ros2_control:
+    name: "so101_arm"
+    type: "gazebo_ros2_control/GazeboSystem"
+    
+  # Joint configuration
+  joints:
+    - name: "Rotation"
+      type: "revolute"
+      min: "-1.6"
+      max: "1.6"
+      
+    - name: "Pitch"
+      type: "revolute"
+      min: "-1.6"
+      max: "1.6"
+      
+    - name: "Elbow"
+      type: "revolute"
+      min: "-1.6"
+      max: "1.6"
+      
+    - name: "Wrist_Pitch"
+      type: "revolute"
+      min: "-1.6"
+      max: "1.6"
+      
+    - name: "Wrist_Roll"
+      type: "revolute"
+      min: "-3.14"
+      max: "3.14"
+      
+    - name: "Gripper"
+      type: "revolute"
+      min: "0"
+      max: "0.8"
+
+# Controller configuration
+controllers:
+  joint_state_broadcaster:
+    type: "joint_state_broadcaster/JointStateBroadcaster"
+    
+  arm_controller:
+    type: "joint_trajectory_controller/JointTrajectoryController"
+    joints:
+      - "Rotation"
+      - "Pitch" 
+      - "Elbow"
+      - "Wrist_Pitch"
+      - "Wrist_Roll"
+      
+  gripper_controller:
+    type: "joint_trajectory_controller/JointTrajectoryController"
+    joints:
+      - "Gripper"

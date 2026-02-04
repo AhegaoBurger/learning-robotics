@@ -1,0 +1,64 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <world name="electronics_assembly_world">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- ROS2 plugins -->
+    <plugin
+      filename="libgz-sim-physics-system.so"
+      name="gz::sim::systems::Physics">
+    </plugin>
+
+    <plugin
+      filename="libgz-sim-sensors-system.so"
+      name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+
+    <plugin
+      filename="libgz-sim-scene-broadcaster-system.so"
+      name="gz::sim::systems::SceneBroadcaster">
+    </plugin>
+
+    <plugin
+      filename="libgz-sim-user-commands-system.so"
+      name="gz::sim::systems::UserCommands">
+    </plugin>
+
+    <!-- Ground plane -->
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Ground Plane</uri>
+    </include>
+
+    <!-- Assembly workstation -->
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Table</uri>
+      <pose>1 0 0 0 0 0</pose>
+    </include>
+
+    <!-- Electronics parts container -->
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Box</uri>
+      <pose>1.5 0.5 0.5 0 0 0</pose>
+      <scale>0.3 0.2 0.1</scale>
+    </include>
+
+    <!-- PCB board for assembly -->
+    <include>
+      <uri>https://fuel.gazebosim.org/1.0/OpenRobotics/models/Box</uri>
+      <pose>1 0 0.8 0 0 0</pose>
+      <scale>0.15 0.1 0.01</scale>
+    </include>
+
+    <!-- SO101 Arm -->
+    <include>
+      <name>so101_arm</name>
+      <uri>file:///home/artur/Documents/ros_arm_assembly/urdf/so101_arm_ros.urdf.xacro</uri>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+
+  </world>
+</sdf>
