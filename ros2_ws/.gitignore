@@ -1,0 +1,15 @@
+# Ignore ROS 2 build/install/log spaces
+/build/
+/install/
+/log/
+
+# Ignore Python caches and artifacts
+__pycache__/
+*.pyc
+*.pyo
+
+# Ignore common IDE/editor files
+.vscode/
+.idea/
+*.swp
+*~
